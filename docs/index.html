@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-runtime="static">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>安家 · 家庭保险经纪人</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./products.js" defer></script>
+  <script src="./demo.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand"><img src="./logo.svg" alt=""><b>安家</b><span>家庭保险经纪人 · 演示版</span></div>
+  <nav aria-label="主要功能">
+    <button data-nav="chat" class="active"><i data-icon="chat"></i>对话咨询</button>
+    <button data-nav="catalog"><i data-icon="book"></i>条款库</button>
+    <button data-nav="report"><i data-icon="file"></i>复核清单</button>
+  </nav>
+  <div class="actions">
+    <button id="mode" class="muted" title="数据与模型设置"><span class="dot"></span><span id="modeText">连接 OpenAI</span></button>
+    <button id="new" class="border"><i data-icon="plus"></i>新对话</button>
+  </div>
+</div></header>
+<main>
+  <section id="chat" class="view">
+    <div class="conversation">
+      <div class="small-profile"><button data-edit><i data-icon="users"></i><span id="summary">家庭资料</span><i data-icon="edit"></i></button></div>
+      <div id="stream" tabindex="0" aria-label="咨询记录">
+        <section id="welcome">
+          <div class="hero">
+            <div class="eyebrow"><i data-icon="spark"></i>家庭保障咨询 · 演示版</div>
+            <h1>今天想了解什么？</h1>
+            <p>说说家里的保障需求，或提出一个研究问题。<br><span id="intro">可直接查条款，连接 OpenAI 后可自由提问并联网研究。</span></p>
+          </div>
+          <div class="starters">
+            <h2>从这些问题开始</h2>
+            <div id="prompts"></div>
+          </div>
+        </section>
+        <div id="messages" role="log" aria-live="polite"></div>
+      </div>
+      <div class="bottom">
+        <form id="composer">
+          <textarea id="input" maxlength="4000" rows="2" placeholder="例如，我们一家三口，年收入 30 万，想给全家买保险…" aria-label="描述家庭情况或询问条款"></textarea>
+          <div class="composebar">
+            <button type="button" id="skill"><i data-icon="spark"></i><span id="skillLabel">自动技能</span><i data-icon="down"></i></button>
+            <button type="button" id="research" aria-pressed="false"><i data-icon="globe"></i>联网研究</button>
+            <button type="button" data-edit><i data-icon="users"></i>家庭资料</button>
+            <button type="button" id="scope"><i data-icon="filter"></i><span id="scopeName">全部三家公司</span><i data-icon="down"></i></button>
+            <span class="keyboard">Enter 发送</span>
+            <button id="stop" type="button" hidden aria-label="停止请求"><i data-icon="stop"></i></button>
+            <button id="send" type="submit" aria-label="发送" title="发送"><i data-icon="up"></i></button>
+          </div>
+        </form>
+        <div class="foot"><i data-icon="shield"></i><button id="modeHint" type="button"></button><span> · 仅供初筛，勿输入身份或病历信息</span></div>
+      </div>
+    </div>
+    <aside>
+      <div class="box">
+        <div class="box-head"><h2><i data-icon="users"></i>家庭资料</h2><button data-edit class="text"><i data-icon="edit"></i>编辑</button></div>
+        <div id="profile"></div>
+      </div>
+      <div class="box" id="portfolio"></div>
+      <div class="box" id="libraries"></div>
+      <button id="privacy"><i data-icon="lock"></i>对话仅保留在当前页面<i data-icon="right"></i></button>
+    </aside>
+  </section>
+  <section id="catalog" class="view" hidden>
+    <div class="pagehead"><div><h1>条款库</h1><p id="libcount"></p></div><button class="primary" id="compare" disabled>对比条款 (0/3)</button></div>
+    <form class="filters" id="filters">
+      <label class="search"><i data-icon="search"></i><input maxlength="80" name="q" placeholder="产品名称、编号或摘要关键词" aria-label="搜索产品名称、编号或正文关键词"></label>
+      <select name="company" aria-label="保险公司"><option value="">全部公司</option><option>中国人保</option><option>中国平安</option><option>阳光保险</option></select>
+      <select name="kind" aria-label="险种"><option value="">全部险种</option><option>医疗</option><option>意外</option><option>家财</option><option>责任</option></select>
+      <select name="clause" aria-label="条款类型"><option value="">全部条款</option><option>主条款</option></select>
+      <label><input type="checkbox" name="full">搜摘要</label>
+      <button class="primary">搜索</button><button type="reset">重置</button>
+    </form>
+    <div id="resultinfo"></div><div id="results"></div><div id="pager"></div>
+  </section>
+  <section id="report" class="view" hidden></section>
+</main>
+<dialog id="modal"><div class="modalhead"><h2 id="modaltitle"></h2><button aria-label="关闭" id="close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
